@@ -1,0 +1,9 @@
+
+
+apiKey: "AIzaSyCe3IPOXJPtXc303sj78oEbtkZbJ0WflUk",
+  authDomain: "songbi-e4c24.firebaseapp.com",
+  projectId: "songbi-e4c24",
+  storageBucket: "songbi-e4c24.firebasestorage.app",
+  messagingSenderId: "605273755948",
+  appId: "1:605273755948:web:7b9a6a70b9cecb2c965c89",
+  measurementId: "G-E1YRC2C9F6"

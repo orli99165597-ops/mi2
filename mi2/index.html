@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뉴콘텐츠능력개발원 - AI영상콘텐츠제작전문가 자격증</title>
+<meta name="description" content="뉴콘텐츠능력개발원은 AI영상콘텐츠제작전문가 1급, 2급 민간자격증 발급기관입니다. 온라인 교육과 자격증 취득을 한번에!">
+<meta name="keywords" content="AI영상콘텐츠제작전문가, 민간자격증, 온라인교육, 뉴콘텐츠능력개발원">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<!-- Styles -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <span><i class="ti ti-phone"></i> 063-717-1001</span>
+        <span class="divider">|</span>
+        <span><i class="ti ti-mail"></i> dpham@nate.com</span>
+      </div>
+      <div class="top-bar-right">
+        <span>평일 09:00 ~ 18:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER / GNB ===== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#" class="logo" onclick="navigateTo('home'); return false;" id="logo-link">
+        <div class="logo-mark">
+          <i class="ti ti-brand-cinema-4d"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">뉴콘텐츠능력개발원</span>
+          <span class="logo-sub">New Contents Competency Institute</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#" class="nav-link active" data-page="home" onclick="navigateTo('home'); return false;">홈</a>
+        <a href="#" class="nav-link" data-page="about" onclick="navigateTo('about'); return false;">기관소개</a>
+        <a href="#" class="nav-link" data-page="cert-info" onclick="navigateTo('cert-info'); return false;">자격증안내</a>
+        <a href="#" class="nav-link" data-page="programs" onclick="navigateTo('programs'); return false;">교육프로그램</a>
+        <a href="#" class="nav-link" data-page="cert-apply" onclick="navigateTo('cert-apply'); return false;">자격증신청</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" id="loginBtn" onclick="navigateTo('login'); return false;">
+          <i class="ti ti-login"></i> 로그인
+        </button>
+        <button class="btn btn-primary btn-sm" id="applyBtn" onclick="navigateTo('cert-apply'); return false;">
+          자격증신청
+        </button>
+        <!-- Mobile hamburger -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+          <i class="ti ti-menu-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#" onclick="navigateTo('home'); closeMobileMenu(); return false;">홈</a>
+      <a href="#" onclick="navigateTo('about'); closeMobileMenu(); return false;">기관소개</a>
+      <a href="#" onclick="navigateTo('cert-info'); closeMobileMenu(); return false;">자격증안내</a>
+      <a href="#" onclick="navigateTo('programs'); closeMobileMenu(); return false;">교육프로그램</a>
+      <a href="#" onclick="navigateTo('cert-apply'); closeMobileMenu(); return false;">자격증신청</a>
+      <a href="#" onclick="navigateTo('login'); closeMobileMenu(); return false;">로그인</a>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="mainContent">
+    <!-- Pages are rendered here by JS -->
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <div class="logo-mark"><i class="ti ti-brand-cinema-4d"></i></div>
+            <span class="logo-name" style="color:white">뉴콘텐츠능력개발원</span>
+          </div>
+          <p class="footer-desc">AI 시대를 선도하는 민간자격증 발급기관으로서, 온라인 교육을 통해 미래 인재를 양성합니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="#" onclick="navigateTo('about'); return false;">기관소개</a></li>
+            <li><a href="#" onclick="navigateTo('cert-info'); return false;">자격증안내</a></li>
+            <li><a href="#" onclick="navigateTo('programs'); return false;">교육프로그램</a></li>
+            <li><a href="#" onclick="navigateTo('cert-apply'); return false;">자격증신청</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>고객지원</h4>
+          <ul>
+            <li><a href="#" onclick="navigateTo('login'); return false;">로그인 / 회원가입</a></li>
+            <li><a href="mailto:dpham@nate.com">이메일 문의</a></li>
+            <li><a href="tel:063-717-1001">전화 문의</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>연락처</h4>
+          <p class="footer-contact"><i class="ti ti-user"></i> 대표 김미영</p>
+          <p class="footer-contact"><i class="ti ti-phone"></i> 063-717-1001</p>
+          <p class="footer-contact"><i class="ti ti-mail"></i> dpham@nate.com</p>
+          <p class="footer-contact"><i class="ti ti-map-pin"></i> 전북특별자치도 전주시 완산구 기린대로 219</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 뉴콘텐츠능력개발원. All rights reserved.</p>
+        <p>민간자격증 발급기관 | 온라인교육 전문</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="modal-container" id="modalContainer">
+    <!-- Modal content rendered by JS -->
+  </div>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
